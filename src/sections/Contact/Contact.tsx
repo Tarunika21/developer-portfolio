@@ -19,7 +19,7 @@ function Contact() {
           </a>
 
           <a
-            href="https://www.linkedin.com/in/tarunika-v-888503238"
+            href="https://www.linkedin.com/in/tarunika-v"
             target="_blank"
             rel="noreferrer"
             className="contact-secondary"
