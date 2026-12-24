@@ -1,97 +1,57 @@
-import "./Hero.css";
+import './Hero.css'
+
+const metrics = [
+  { value: '50+', label: 'Production features delivered' },
+  { value: '20+', label: 'APIs developed' },
+  { value: '100K+', label: 'Users supported by enterprise applications' },
+  { value: '150+', label: 'Production issues resolved' },
+  { value: '90%+', label: 'Unit test coverage on owned features' },
+  { value: '2+ years', label: 'Professional engineering experience' },
+]
 
 function Hero() {
   return (
-    <section className="hero" id="home">
+    <section className="hero" id="home" aria-labelledby="hero-title">
       <div className="hero-container">
         <div className="hero-content">
-          <p className="hero-eyebrow">HELLO, I'M</p>
-
-          <h1>Tarunika V</h1>
-
-          <h2>Full Stack Software Engineer</h2>
-
+          <p className="hero-role">Full-Stack Software Engineer · LSEG</p>
+          <h1 id="hero-title">Tarunika <span>V</span></h1>
+          <h2>Building reliable applications, from interface to infrastructure.</h2>
           <p className="hero-description">
-            I build scalable, reliable web applications using .NET, Angular,
-            React and modern cloud technologies, with a focus on clean
-            architecture and great user experiences.
+            I develop enterprise financial applications and independently build
+            full-stack systems — from responsive interfaces and API design to
+            relational databases, automated testing and AWS deployment.
           </p>
-
           <div className="hero-actions">
-            <a href="#projects" className="primary-button">
-              View My Work
-            </a>
-
-            <a
-              href="/resume/Tarunika_V_Resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="secondary-button"
-            >
-              Resume
-            </a>
-
-            <a
-              href="https://github.com/Tarunika21"
-              target="_blank"
-              rel="noreferrer"
-              className="secondary-button"
-            >
-              GitHub
-            </a>
+            <a href="#projects" className="primary-button">Explore my work <span aria-hidden="true">↗</span></a>
+            <a href="/resume/Tarunika_V_Resume.pdf" target="_blank" rel="noreferrer" className="secondary-button">Resume</a>
+            <a href="https://github.com/Tarunika21" target="_blank" rel="noreferrer" className="secondary-button">GitHub</a>
           </div>
-
-          <div className="hero-tech">
-            <span>.NET</span>
-            <span>Angular</span>
-            <span>React</span>
-            <span>TypeScript</span>
-            <span>PostgreSQL</span>
-            <span>AWS</span>
+          <div className="hero-tech" aria-label="Core technologies">
+            {['C# / .NET', 'Angular', 'React / Preact', 'TypeScript', 'PostgreSQL', 'AWS'].map(tech => <span key={tech}>{tech}</span>)}
           </div>
         </div>
-
-        <div className="hero-visual" aria-hidden="true">
-          <div className="code-card">
-            <div className="code-card-header">
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-
-            <div className="code-content">
-              <p>
-                <span className="code-purple">const</span>{" "}
-                <span className="code-blue">developer</span> = {"{"}
-              </p>
-
-              <p className="code-indent">
-                name: <span className="code-green">'Tarunika V'</span>,
-              </p>
-
-              <p className="code-indent">
-                role:{" "}
-                <span className="code-green">
-                  'Full Stack Software Engineer'
-                </span>
-                ,
-              </p>
-
-              <p className="code-indent">
-                builds: <span className="code-green">'Scalable Products'</span>,
-              </p>
-
-              <p>{"}"}</p>
-            </div>
+        <aside className="hero-impact" aria-labelledby="impact-title">
+          <div className="impact-header">
+            <h2 id="impact-title">Engineering impact</h2>
+            <p>Enterprise application development</p>
           </div>
-
-          <div className="floating-tag tag-one">React</div>
-          <div className="floating-tag tag-two">.NET</div>
-          <div className="floating-tag tag-three">Angular</div>
-        </div>
+          <dl className="impact-grid">
+            {metrics.map(metric => (
+              <div className="impact-metric" key={metric.label}>
+                <dt>{metric.label}</dt>
+                <dd>{metric.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="impact-note">
+            <span className="impact-note-dot" aria-hidden="true" />
+            <p>Full-stack ownership across UI, APIs, databases and production support.</p>
+          </div>
+        </aside>
       </div>
     </section>
-  );
+  )
 }
 
-export default Hero;
+export default Hero

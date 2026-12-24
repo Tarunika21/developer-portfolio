@@ -14,10 +14,10 @@ function App() {
 
       <main>
         <Hero />
+        <Projects />
         <About />
         <Experience />
         <Skills />
-        <Projects />
         <Certifications />
         <Contact />
       </main>

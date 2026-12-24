@@ -55,45 +55,6 @@ function Projects() {
 
         <div className="project-category">
           <div className="category-heading">
-            <span>PROFESSIONAL WORK</span>
-            <p>Selected enterprise projects</p>
-          </div>
-
-          <div className="professional-projects-grid">
-            {professionalProjects.map((project) => (
-              <article
-                className="professional-project-card"
-                key={project.title}
-              >
-                <div className="professional-project-top">
-                  <span>Enterprise Project</span>
-                  <span>LSEG</span>
-                </div>
-
-                <h3>{project.title}</h3>
-
-                <p className="professional-description">
-                  {project.description}
-                </p>
-
-                <ul>
-                  {project.achievements.map((achievement) => (
-                    <li key={achievement}>{achievement}</li>
-                  ))}
-                </ul>
-
-                <div className="project-tech">
-                  {project.technologies.map((technology) => (
-                    <span key={technology}>{technology}</span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-
-        <div className="project-category personal-project-category">
-          <div className="category-heading">
             <span>PERSONAL PROJECTS</span>
             <p>Independent full-stack engineering projects</p>
           </div>
@@ -108,7 +69,7 @@ function Projects() {
               <h3>AI Career Hub</h3>
 
               <p className="project-description">
-                A deployed full-stack career management platform that helps
+                A full-stack career management platform that helps
                 users manage career profiles, build resumes, organize
                 professional experience and education, and track job
                 applications through a unified dashboard.
@@ -229,6 +190,46 @@ function Projects() {
             </div>
           </article>
         </div>
+
+        <div className="project-category personal-project-category">
+          <div className="category-heading">
+            <span>PROFESSIONAL WORK</span>
+            <p>Selected enterprise projects</p>
+          </div>
+
+          <div className="professional-projects-grid">
+            {professionalProjects.map((project) => (
+              <article
+                className="professional-project-card"
+                key={project.title}
+              >
+                <div className="professional-project-top">
+                  <span>Enterprise Project</span>
+                  <span>LSEG</span>
+                </div>
+
+                <h3>{project.title}</h3>
+
+                <p className="professional-description">
+                  {project.description}
+                </p>
+
+                <ul>
+                  {project.achievements.map((achievement) => (
+                    <li key={achievement}>{achievement}</li>
+                  ))}
+                </ul>
+
+                <div className="project-tech">
+                  {project.technologies.map((technology) => (
+                    <span key={technology}>{technology}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
       </div>
       {galleryOpen && (
         <div className="project-gallery-overlay" role="presentation" onMouseDown={(event) => {

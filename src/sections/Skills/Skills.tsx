@@ -39,14 +39,17 @@ const skillGroups = [
   {
     title: 'Cloud & Engineering',
     skills: [
-      'Azure',
-      'AWS',
+      'AWS S3',
+      'CloudFront',
+      'Elastic Beanstalk',
+      'EC2',
+      'RDS',
       'Git',
       'GitHub',
-      'CI/CD',
+      'Vercel Deployment',
       'Unit Testing',
       'Micro-Frontends',
-      'Nx',
+      'Nx Monorepo',
     ],
   },
 ]

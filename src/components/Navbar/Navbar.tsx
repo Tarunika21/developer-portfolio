@@ -5,10 +5,10 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const navItems = [
+    { label: 'Projects', href: '#projects' },
     { label: 'About', href: '#about' },
     { label: 'Experience', href: '#experience' },
     { label: 'Skills', href: '#skills' },
-    { label: 'Projects', href: '#projects' },
     { label: 'Certifications', href: '#certifications' },
     { label: 'Contact', href: '#contact' },
   ]
@@ -22,7 +22,7 @@ function Navbar() {
           Tarunika
         </a>
 
-        <nav className={`navbar-links ${menuOpen ? 'open' : ''}`}>
+        <nav id="primary-navigation" aria-label="Main navigation" className={`navbar-links ${menuOpen ? 'open' : ''}`}>
           {navItems.map((item) => (
             <a key={item.label} href={item.href} onClick={closeMenu}>
               {item.label}
@@ -35,6 +35,7 @@ function Navbar() {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle navigation menu"
           aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
         >
           <span></span>
           <span></span>
