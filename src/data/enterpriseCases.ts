@@ -92,6 +92,4 @@ export const enterpriseCases: EnterpriseCase[] = [
   },
 ]
 
-export function enterprisePath(slug: string) {
-  return '#/projects/' + slug
-}
+export { enterprisePath } from './projectRoutes'

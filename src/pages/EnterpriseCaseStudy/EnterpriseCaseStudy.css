@@ -151,12 +151,6 @@
 .eng-next h2 { margin-top: 10px; }
 .eng-footer { padding: 25px 0; border-top: 1px solid var(--eng-border); background: #0d1727; font-size: .84rem; color: var(--eng-muted); }
 .eng-footer > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-/* Homepage cards */
-.eng-card-highlight { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 12px; margin-top: 24px; padding: 12px; border: 1px solid #284260; border-radius: 7px; background: #10233a; }
-.eng-card-highlight strong { font-size: 1.1rem; color: #7dd3fc; }
-.eng-card-highlight span { font-size: .76rem; color: #acbdd1; }
-.project-button.eng-card-link { font-size: .85rem; padding: 11px 14px; }
-
 @media (max-width: 1050px) {
   .eng-layout { grid-template-columns: 178px minmax(0,1fr); gap: 28px; }
   .eng-quality-grid { grid-template-columns: 1fr; }

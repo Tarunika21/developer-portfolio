@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useSectionProgress } from '../../hooks/useSectionProgress'
+import ShareCaseStudy from '../../components/ShareCaseStudy/ShareCaseStudy'
 import { enterpriseCases, enterprisePath } from '../../data/enterpriseCases'
 import type { EnterpriseCase } from '../../data/enterpriseCases'
 import './EnterpriseCaseStudy.css'
@@ -120,7 +121,7 @@ function SearchStateDemo() {
   )
 }
 
-export default function EnterpriseCaseStudy({ project, activeSection }: { project: EnterpriseCase; activeSection: string }) {
+function EnterpriseCaseStudyContent({ project, activeSection }: { project: EnterpriseCase; activeSection: string }) {
   const { current, progress } = useSectionProgress(sectionIds, 'eng-', activeSection || 'overview')
   const path = enterprisePath(project.slug)
   const isPrivateMarkets = project.slug === 'private-markets'
@@ -132,7 +133,7 @@ export default function EnterpriseCaseStudy({ project, activeSection }: { projec
         <a className="eng-back" href="#projects">← All projects</a>
         <a className="eng-top-contact" href="#contact">Contact</a>
       </div><div className="portfolio-progress" aria-hidden="true"><span style={{ width: progress + '%' }} /></div></header>
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <div className="eng-hero">
           <div className="eng-container">
             <div className="eng-hero-grid">
@@ -142,6 +143,7 @@ export default function EnterpriseCaseStudy({ project, activeSection }: { projec
                 <p className="eng-focus">{project.focus}</p>
                 <p className="eng-lead">{project.overview}</p>
                 <div className="eng-hero-actions"><a className="eng-primary" href={path + '/deep-dive'}>Explore technical deep dive ↓</a><a className="eng-secondary" href={path + '/architecture'}>System architecture</a></div>
+                <ShareCaseStudy path={path} />
                 <div className="eng-tags">{project.stack.map(item => <span key={item}>{item}</span>)}</div>
               </div>
               <div className="eng-hero-proof">
@@ -203,4 +205,10 @@ export default function EnterpriseCaseStudy({ project, activeSection }: { projec
       <footer className="eng-footer"><div className="eng-container"><span>Tarunika V · Engineering portfolio</span><a href="#home">Back to homepage ↑</a></div></footer>
     </div>
   )
+}
+
+export default function EnterpriseCaseStudy({ slug, activeSection }: { slug: string; activeSection: string }) {
+  const project = enterpriseCases.find(item => item.slug === slug)
+  if (!project) return <main id="main-content" tabIndex={-1} className="portfolio-loading"><h1>Case study not found</h1><a href="#projects">← All projects</a></main>
+  return <EnterpriseCaseStudyContent project={project} activeSection={activeSection} />
 }

@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
-import { casePath } from '../../data/aiCareerHub'
-import { enterprisePath } from '../../data/enterpriseCases'
+import { casePath, enterprisePath } from '../../data/projectRoutes'
 import './Skills.css'
 
 const privateMarkets = enterprisePath('private-markets')

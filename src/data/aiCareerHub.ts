@@ -1,4 +1,4 @@
-export const casePath = '#/projects/ai-career-hub'
+export { casePath } from './projectRoutes'
 export const repositoryUrl = 'https://github.com/Tarunika21/AICareerHub'
 
 export const screenshots = [

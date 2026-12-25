@@ -1,3 +1,4 @@
+import { casePath, enterprisePath } from '../../data/projectRoutes'
 import './Hero.css'
 
 const metrics = [
@@ -44,9 +45,11 @@ function Hero() {
               </div>
             ))}
           </dl>
-          <div className="impact-note">
-            <span className="impact-note-dot" aria-hidden="true" />
-            <p>Full-stack ownership across UI, APIs, databases and production support.</p>
+          <div className="impact-evidence">
+            <h3>Explore the engineering behind the numbers</h3>
+            <a href={enterprisePath('private-markets') + '/deep-dive'}><span>Database performance · ~6s to ~2s</span><span aria-hidden="true">↗</span></a>
+            <a href={enterprisePath('advanced-events-search') + '/architecture'}><span>Reactive search architecture</span><span aria-hidden="true">↗</span></a>
+            <a href={casePath + '/deployment'}><span>Full-stack AWS deployment</span><span aria-hidden="true">↗</span></a>
           </div>
         </aside>
       </div>

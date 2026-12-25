@@ -1,0 +1,6 @@
+.case-share { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 15px; }
+.case-share button { background: transparent; border: 1px solid #3b536b; color: #bde0f6; font-size: .8rem; font-weight: 650; border-radius: 7px; padding: 9px 12px; cursor: pointer; }
+.case-share button:hover { background: #19334a; color: #e4f4ff; }
+.case-share-status { font-size: .76rem; color: #87e1be; }
+.case-share label { display: grid; gap: 5px; color: #b8cddd; font-size: .76rem; flex: 1 1 100%; min-width: 0; }
+.case-share input { width: 100%; padding: 9px 11px; color: #e4f4ff; background: #0a1929; border: 1px solid #3b536b; border-radius: 6px; font-size: .8rem; }

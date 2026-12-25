@@ -125,3 +125,11 @@
   .impact-metric { padding: 14px 10px; min-height: 106px; }
   .impact-metric dd { font-size: 1.55rem; }
 }
+
+/* Evidence shortcuts are useful before a visitor scrolls to Projects. */
+.impact-evidence { border-top: 1px solid #2b4059; margin-top: 17px; padding-top: 15px; display: grid; gap: 4px; }
+.impact-evidence h3 { color: #cad9e8; font-size: .78rem; font-weight: 650; line-height: 1.4; margin-bottom: 3px; }
+.impact-evidence a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 8px; margin-inline: -8px; border-radius: 6px; color: #a9dbf9; font-size: .79rem; line-height: 1.4; }
+.impact-evidence a:hover { background: #1a3149; color: #e2f4ff; }
+@media (min-width: 901px) { .hero-container { padding-top: 116px; padding-bottom: 55px; } .impact-metric { min-height: 102px; padding: 15px 13px; } .impact-header { margin-bottom: 16px; } }
+@media (max-width: 480px) { .impact-evidence a { padding-block: 10px; } }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useSectionProgress } from '../../hooks/useSectionProgress'
+import ShareCaseStudy from '../../components/ShareCaseStudy/ShareCaseStudy'
 import { casePath, repositoryUrl, screenshots, layers, entities, endpoints, challenges } from '../../data/aiCareerHub'
 import './AICareerHub.css'
 
@@ -34,7 +35,7 @@ function ScreenshotExplorer() {
       <div className="ach-gallery-main">
         <div className="ach-screenshot-toolbar"><span className="ach-window-dots" aria-hidden="true"><i /><i /><i /></span><span>AI Career Hub / {shot.title}</span><span>{active + 1} / {screenshots.length}</span></div>
         <button type="button" className="ach-screenshot" onClick={() => setExpanded(!expanded)} aria-expanded={expanded} aria-label={expanded ? 'Fit screenshot' : 'Expand screenshot'}>
-          <img className={expanded ? 'ach-image-expanded' : ''} src={shot.src} alt={'AI Career Hub — ' + shot.title} loading="lazy" />
+          <img className={expanded ? 'ach-image-expanded' : ''} src={shot.src} alt={'AI Career Hub — ' + shot.title} loading="lazy" decoding="async" />
         </button>
         <div className="ach-gallery-caption">
           <div><h3>{shot.title}</h3><p>{shot.description}</p></div>
@@ -149,7 +150,7 @@ export default function AICareerHub({ activeSection }: { activeSection: string }
         <div className="ach-container ach-topbar-inner"><a className="ach-brand" href="#home">Tarunika</a><a className="ach-back" href="#projects">← All projects</a><a className="ach-top-github" href={repositoryUrl} target="_blank" rel="noreferrer">GitHub ↗</a></div>
         <div className="portfolio-progress" aria-hidden="true"><span style={{ width: progress + '%' }} /></div>
       </header>
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <div className="ach-hero">
           <div className="ach-container ach-hero-grid">
             <div>
@@ -158,11 +159,12 @@ export default function AICareerHub({ activeSection }: { activeSection: string }
               <p className="ach-lead">A career-management platform engineered from interface to relational data model to AWS infrastructure.</p>
               <p className="ach-status"><span aria-hidden="true" /> Previously deployed on AWS · Recorded case study</p>
               <div className="ach-hero-actions"><a className="ach-primary" href={casePath + '/product'}>Explore the application ↓</a><a className="ach-secondary" href={repositoryUrl} target="_blank" rel="noreferrer">View source ↗</a></div>
+              <ShareCaseStudy path={casePath} />
               <div className="ach-tags">{['Angular 20', 'ASP.NET Core 10', 'C#', 'PostgreSQL', 'EF Core', 'JWT', 'AWS'].map(tag => <span key={tag}>{tag}</span>)}</div>
             </div>
             <div className="ach-cover">
               <div className="ach-cover-top"><span className="ach-window-dots" aria-hidden="true"><i /><i /><i /></span><span>Application dashboard</span></div>
-              <img src={screenshots[0].src} alt="Actual AI Career Hub application dashboard" />
+              <img src={screenshots[0].src} alt="Actual AI Career Hub application dashboard" decoding="async" />
               <div className="ach-cover-bottom"><span>Captured during project validation</span><a href={casePath + '/product'}>See all screenshots →</a></div>
             </div>
           </div>

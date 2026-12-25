@@ -102,7 +102,7 @@
 }
 
 .deployment-note {
-  color: #64748b;
+  color: #94a3b8;
   font-size: 0.75rem;
 }
 
@@ -145,7 +145,7 @@
   padding: 5px 12px;
   border-radius: 5px;
   background: #111d30;
-  color: #64748b;
+  color: #94a3b8;
   font-size: 0.65rem;
 }
 
@@ -256,7 +256,7 @@
 
 .category-heading p {
   margin-top: 6px;
-  color: #64748b;
+  color: #94a3b8;
   font-size: 0.8rem;
 }
 
@@ -285,7 +285,7 @@
   display: flex;
   justify-content: space-between;
   margin-bottom: 20px;
-  color: #64748b;
+  color: #94a3b8;
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -468,3 +468,17 @@
 .project-gallery-thumbnails { display:flex; flex-wrap:wrap; gap:5px; }
 .project-gallery-thumbnails button.active { background:#38bdf8; color:#07111f; }
 @media (max-width:650px) { .project-gallery-overlay {padding:8px;} .project-gallery-dialog {padding:10px;} .project-gallery-controls {flex-wrap:wrap;} .project-gallery-thumbnails {order:3; width:100%; justify-content:center;} }
+
+/* New case-study action on the existing featured project. */
+.case-project-actions { flex-wrap: wrap; gap: 10px; }
+.case-project-actions .case-secondary-button { background: #132238; color: #d5e6f5; border: 1px solid #31465f; font-size: .85rem; }
+.case-project-actions .case-secondary-button:hover { background: #203b56; }
+.project-actions.case-project-actions button.case-secondary-button { border: 1px solid #31465f; font-size: .85rem; }
+
+
+/* Homepage cards */
+.eng-card-highlight { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 12px; margin-top: 24px; padding: 12px; border: 1px solid #284260; border-radius: 7px; background: #10233a; }
+.eng-card-highlight strong { font-size: 1.1rem; color: #7dd3fc; }
+.eng-card-highlight span { font-size: .76rem; color: #acbdd1; }
+.project-button.eng-card-link { font-size: .85rem; padding: 11px 14px; }
+

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "./Projects.css";
-import { enterprisePath } from "../../data/enterpriseCases";
+import { enterprisePath, casePath } from "../../data/projectRoutes";
 
 const professionalProjects = [
   {
@@ -145,7 +145,7 @@ function Projects() {
               </div>
 
               <div className="project-actions case-project-actions">
-                <a href="#/projects/ai-career-hub" className="project-button">View Case Study ↗</a>
+                <a href={casePath} className="project-button">View Case Study ↗</a>
                 <button
                   type="button"
                   className="project-button case-secondary-button"
@@ -172,7 +172,7 @@ function Projects() {
                 onClick={() => setGalleryOpen(true)}
                 aria-label="Open AI Career Hub screenshots"
               >
-                <img src={screenshots[0].src} alt="AI Career Hub dashboard" loading="lazy" />
+                <img src={screenshots[0].src} alt="AI Career Hub dashboard" loading="lazy" decoding="async" />
                 <span>Explore 6 application screenshots ↗</span>
               </button>
             </div>
@@ -301,7 +301,7 @@ function Projects() {
               </div>
               <button type="button" ref={closeRef} onClick={() => setGalleryOpen(false)} aria-label="Close gallery">✕</button>
             </div>
-            <img className="project-gallery-image" src={currentScreenshot.src} alt={`AI Career Hub — ${currentScreenshot.label}`} />
+            <img className="project-gallery-image" src={currentScreenshot.src} alt={`AI Career Hub — ${currentScreenshot.label}`} decoding="async" />
             <div className="project-gallery-controls">
               <button type="button" onClick={() => changeScreenshot(-1)}>← Previous</button>
               <div className="project-gallery-thumbnails">

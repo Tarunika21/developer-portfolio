@@ -28,3 +28,14 @@ section { scroll-margin-top: 72px; }
 /* Non-interactive reading indicator for the homepage and case studies. */
 .portfolio-progress { position: absolute; height: 2px; left: 0; bottom: 0; width: 100%; pointer-events: none; }
 .portfolio-progress > span { display: block; height: 100%; background: #38bdf8; }
+
+/* Accessible keyboard entry point and lazy-route fallback. */
+.portfolio-skip-link { position: fixed; z-index: 12000; left: 16px; top: 12px; transform: translateY(-160%); color: #07111f; background: #7dd3fc; padding: 11px 15px; border-radius: 8px; font-weight: 700; }
+.portfolio-skip-link:focus { transform: translateY(0); }
+#main-content { outline: none; }
+.portfolio-loading { min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 18px; padding: 24px; color: #c2d2e4; text-align: center; }
+.portfolio-loading a { color: #7dd3fc; text-decoration: underline; }
+@media (max-width: 480px) {
+  .section { padding-top: 58px; }
+  .project-card, .professional-project-card { overflow-wrap: anywhere; }
+}

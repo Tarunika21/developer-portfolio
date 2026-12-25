@@ -162,12 +162,6 @@
 .ach-final { background: linear-gradient(120deg,#142f46,#101d30); border: 1px solid #34516d; border-radius: 12px; padding: 30px; }
 .ach-footer { border-top: 1px solid var(--ach-line); padding: 27px 0; background: #0b1423; color: var(--ach-muted); font-size: .84rem; }
 .ach-footer > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 13px; }
-/* New case-study action on the existing featured project. */
-.case-project-actions { flex-wrap: wrap; gap: 10px; }
-.case-project-actions .case-secondary-button { background: #132238; color: #d5e6f5; border: 1px solid #31465f; font-size: .85rem; }
-.case-project-actions .case-secondary-button:hover { background: #203b56; }
-.project-actions.case-project-actions button.case-secondary-button { border: 1px solid #31465f; font-size: .85rem; }
-
 @media (max-width: 1050px) {
   .ach-layout { grid-template-columns: 178px minmax(0,1fr); gap: 28px; }
   .ach-api-grid { grid-template-columns: 1fr; }
