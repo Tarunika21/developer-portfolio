@@ -8,7 +8,9 @@ import Projects from './sections/Projects/Projects'
 import Certifications from './sections/Certifications/Certifications'
 import Contact from './sections/Contact/Contact'
 import AICareerHub from './pages/AICareerHub/AICareerHub'
+import EnterpriseCaseStudy from './pages/EnterpriseCaseStudy/EnterpriseCaseStudy'
 import { casePath } from './data/aiCareerHub'
+import { enterpriseCases, enterprisePath } from './data/enterpriseCases'
 
 const getHash = () => window.location.hash
 
@@ -19,38 +21,33 @@ function subscribeToHash(callback: () => void) {
 
 function App() {
   const hash = useSyncExternalStore(subscribeToHash, getHash)
-
-  const isCaseStudy =
-    hash === casePath || hash.startsWith(casePath + '/')
-
-  const section = isCaseStudy
-    ? hash.slice(casePath.length + 1)
-    : hash.slice(1)
-
-  useEffect(() => {
-    document.title = isCaseStudy
-      ? 'AI Career Hub | Engineering Case Study | Tarunika V'
+  const isCareerHub = hash === casePath || hash.startsWith(casePath + '/')
+  const enterpriseCase = enterpriseCases.find(project => {
+    const path = enterprisePath(project.slug)
+    return hash === path || hash.startsWith(path + '/')
+  })
+  const basePath = isCareerHub ? casePath : enterpriseCase ? enterprisePath(enterpriseCase.slug) : ''
+  const section = basePath ? hash.slice(basePath.length + 1) : hash.slice(1)
+  const targetId = isCareerHub ? 'ach-' + section : enterpriseCase ? 'eng-' + section : section
+  const title = isCareerHub
+    ? 'AI Career Hub | Engineering Case Study | Tarunika V'
+    : enterpriseCase
+      ? enterpriseCase.title + ' | Engineering Case Study | Tarunika V'
       : 'Tarunika V | Full-Stack Software Engineer'
 
+  useEffect(() => {
+    document.title = title
     const frame = requestAnimationFrame(() => {
-      const target = section
-        ? document.getElementById(
-            isCaseStudy ? 'ach-' + section : section
-          )
-        : null
-
-      if (target) {
-        target.scrollIntoView({ block: 'start' })
-      } else {
-        window.scrollTo({ top: 0, behavior: 'instant' })
-      }
+      const target = section ? document.getElementById(targetId) : null
+      if (target) target.scrollIntoView({ block: 'start' })
+      else window.scrollTo({ top: 0, behavior: 'instant' })
     })
-
     return () => cancelAnimationFrame(frame)
-  }, [isCaseStudy, section])
+  }, [section, targetId, title])
 
-  if (isCaseStudy) {
-    return <AICareerHub activeSection={section} />
+  if (isCareerHub) return <AICareerHub activeSection={section} />
+  if (enterpriseCase) {
+    return <EnterpriseCaseStudy key={enterpriseCase.slug} project={enterpriseCase} activeSection={section} />
   }
 
   return (

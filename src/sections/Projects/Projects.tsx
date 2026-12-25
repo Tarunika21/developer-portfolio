@@ -1,9 +1,11 @@
 import { useState } from "react";
 import "./Projects.css";
+import { enterprisePath } from "../../data/enterpriseCases";
 
 const professionalProjects = [
   {
     title: "Advanced Events Search",
+    slug: "advanced-events-search",
     description:
       "High-performance enterprise financial events search application supporting 100K+ users across desktop and mobile platforms.",
     achievements: [
@@ -16,6 +18,7 @@ const professionalProjects = [
   },
   {
     title: "Private Markets Analytics Platform",
+    slug: "private-markets",
     description:
       "Enterprise financial analytics platform built using micro frontend architecture with full-stack ownership across UI, APIs and integrations.",
     achievements: [
@@ -225,6 +228,23 @@ function Projects() {
                   {project.technologies.map((technology) => (
                     <span key={technology}>{technology}</span>
                   ))}
+                </div>
+                {project.slug === "private-markets" && (
+                  <div className="eng-card-highlight">
+                    <strong>~6s → ~2s</strong>
+                    <span>Optimized API query time</span>
+                  </div>
+                )}
+                {project.slug === "advanced-events-search" && (
+                  <div className="eng-card-highlight">
+                    <strong>100K+</strong>
+                    <span>Users supported by the application</span>
+                  </div>
+                )}
+                <div className="project-actions">
+                  <a href={enterprisePath(project.slug)} className="project-button eng-card-link">
+                    Explore Engineering Case Study ↗
+                  </a>
                 </div>
               </article>
             ))}
