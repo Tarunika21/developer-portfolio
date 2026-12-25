@@ -104,10 +104,11 @@ function Projects() {
                 <span>AWS</span>
               </div>
 
-              <div className="project-actions">
+              <div className="project-actions case-project-actions">
+                <a href="#/projects/ai-career-hub" className="project-button">View Case Study ↗</a>
                 <button
                   type="button"
-                  className="project-button"
+                  className="project-button case-secondary-button"
                   onClick={() => setGalleryOpen(true)}
                 >
                   View Screenshots ↗
@@ -117,7 +118,7 @@ function Projects() {
                   href="https://github.com/Tarunika21/AICareerHub"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="project-button"
+                  className="project-button case-secondary-button"
                 >
                   GitHub ↗
                 </a>
