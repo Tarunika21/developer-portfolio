@@ -48,6 +48,7 @@ function About() {
               <span>reduction in the measured query time</span>
             </div>
             <p className="performance-disclaimer">Approximate measurements for the optimized query; not an overall platform-wide benchmark.</p>
+            <a className="about-case-link" href="#/projects/private-markets/deep-dive">Explore the optimization technique ↗</a>
           </article>
         </div>
       </div>

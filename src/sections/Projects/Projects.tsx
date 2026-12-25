@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./Projects.css";
 import { enterprisePath } from "../../data/enterpriseCases";
 
@@ -43,6 +43,43 @@ const screenshots = [
 function Projects() {
   const [activeScreenshot, setActiveScreenshot] = useState(0);
   const [galleryOpen, setGalleryOpen] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!galleryOpen) return;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setGalleryOpen(false);
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        const direction = event.key === "ArrowLeft" ? -1 : 1;
+        setActiveScreenshot(index => (index + direction + screenshots.length) % screenshots.length);
+      } else if (event.key === "Tab") {
+        const buttons = dialogRef.current?.querySelectorAll<HTMLButtonElement>("button:not([disabled])");
+        if (!buttons?.length) return;
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !dialogRef.current?.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !dialogRef.current?.contains(document.activeElement))) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("keydown", handleKey);
+      document.body.style.overflow = previousOverflow;
+      opener?.focus({ preventScroll: true });
+    };
+  }, [galleryOpen]);
   const currentScreenshot = screenshots[activeScreenshot];
   const changeScreenshot = (direction: number) => {
     setActiveScreenshot((index) => (index + direction + screenshots.length) % screenshots.length);
@@ -256,13 +293,13 @@ function Projects() {
         <div className="project-gallery-overlay" role="presentation" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setGalleryOpen(false);
         }}>
-          <div className="project-gallery-dialog" role="dialog" aria-modal="true" aria-label="AI Career Hub screenshot gallery">
+          <div className="project-gallery-dialog" ref={dialogRef} role="dialog" aria-modal="true" aria-label="AI Career Hub screenshot gallery">
             <div className="project-gallery-header">
               <div>
                 <strong>AI Career Hub</strong>
-                <p>{currentScreenshot.label} · {activeScreenshot + 1} of {screenshots.length}</p>
+                <p aria-live="polite">{currentScreenshot.label} · {activeScreenshot + 1} of {screenshots.length}</p>
               </div>
-              <button type="button" onClick={() => setGalleryOpen(false)} aria-label="Close gallery">✕</button>
+              <button type="button" ref={closeRef} onClick={() => setGalleryOpen(false)} aria-label="Close gallery">✕</button>
             </div>
             <img className="project-gallery-image" src={currentScreenshot.src} alt={`AI Career Hub — ${currentScreenshot.label}`} />
             <div className="project-gallery-controls">

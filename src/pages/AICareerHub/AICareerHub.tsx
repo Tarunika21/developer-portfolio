@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSectionProgress } from '../../hooks/useSectionProgress'
 import { casePath, repositoryUrl, screenshots, layers, entities, endpoints, challenges } from '../../data/aiCareerHub'
 import './AICareerHub.css'
 
@@ -7,6 +8,7 @@ const sections = [
   ['database', 'Database design'], ['api', 'API & authentication'], ['deployment', 'AWS deployment'],
   ['testing', 'Testing & validation'], ['decisions', 'Challenges & decisions'],
 ] as const
+const sectionIds = sections.map(([id]) => id)
 
 const awsNodes = [
   { title: 'Browser', subtitle: 'HTTPS', detail: 'The browser used a single HTTPS CloudFront URL for the application and API.' },
@@ -140,10 +142,12 @@ function SectionHeading({ id, title, description }: { id: string; title: string;
 }
 
 export default function AICareerHub({ activeSection }: { activeSection: string }) {
+  const { current, progress } = useSectionProgress(sectionIds, 'ach-', activeSection || 'overview')
   return (
     <div className="ach-page">
       <header className="ach-topbar">
         <div className="ach-container ach-topbar-inner"><a className="ach-brand" href="#home">Tarunika</a><a className="ach-back" href="#projects">← All projects</a><a className="ach-top-github" href={repositoryUrl} target="_blank" rel="noreferrer">GitHub ↗</a></div>
+        <div className="portfolio-progress" aria-hidden="true"><span style={{ width: progress + '%' }} /></div>
       </header>
       <main>
         <div className="ach-hero">
@@ -170,7 +174,7 @@ export default function AICareerHub({ activeSection }: { activeSection: string }
           <aside className="ach-sidebar">
             <nav aria-label="Case study sections">
               <h2>In this case study</h2>
-              {sections.map(([id, label]) => <a key={id} href={casePath + '/' + id} aria-current={(activeSection || 'overview') === id ? 'location' : undefined}>{label}</a>)}
+              {sections.map(([id, label]) => <a key={id} href={casePath + '/' + id} aria-current={current === id ? 'location' : undefined}>{label}</a>)}
             </nav>
             <a className="ach-repo-link" href={repositoryUrl} target="_blank" rel="noreferrer">Explore repository ↗</a>
           </aside>

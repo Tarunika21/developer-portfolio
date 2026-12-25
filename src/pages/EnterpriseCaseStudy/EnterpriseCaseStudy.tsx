@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSectionProgress } from '../../hooks/useSectionProgress'
 import { enterpriseCases, enterprisePath } from '../../data/enterpriseCases'
 import type { EnterpriseCase } from '../../data/enterpriseCases'
 import './EnterpriseCaseStudy.css'
@@ -11,6 +12,7 @@ const sections = [
   ['decisions', 'Engineering trade-offs'],
   ['quality', 'Testing & delivery'],
 ] as const
+const sectionIds = sections.map(([id]) => id)
 
 function SectionHeading({ id, title, description }: { id: string; title: string; description: string }) {
   return <header className="eng-section-heading"><h2 id={'eng-title-' + id}>{title}</h2><p>{description}</p></header>
@@ -119,6 +121,7 @@ function SearchStateDemo() {
 }
 
 export default function EnterpriseCaseStudy({ project, activeSection }: { project: EnterpriseCase; activeSection: string }) {
+  const { current, progress } = useSectionProgress(sectionIds, 'eng-', activeSection || 'overview')
   const path = enterprisePath(project.slug)
   const isPrivateMarkets = project.slug === 'private-markets'
   const other = enterpriseCases.find(item => item.slug !== project.slug)
@@ -128,7 +131,7 @@ export default function EnterpriseCaseStudy({ project, activeSection }: { projec
         <a className="eng-brand" href="#home">Tarunika</a>
         <a className="eng-back" href="#projects">← All projects</a>
         <a className="eng-top-contact" href="#contact">Contact</a>
-      </div></header>
+      </div><div className="portfolio-progress" aria-hidden="true"><span style={{ width: progress + '%' }} /></div></header>
       <main>
         <div className="eng-hero">
           <div className="eng-container">
@@ -155,13 +158,13 @@ export default function EnterpriseCaseStudy({ project, activeSection }: { projec
                 </>}
               </div>
             </div>
-            <div className="eng-metrics">{project.metrics.map(metric => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}</div>
+            {isPrivateMarkets && <div className="eng-metrics">{project.metrics.map(metric => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}</div>}
           </div>
         </div>
         <div className="eng-container eng-layout">
           <aside className="eng-sidebar">
             <nav aria-label="Case study sections"><h2>In this case study</h2>
-              {sections.map(([id, label]) => <a key={id} href={path + '/' + id} aria-current={(activeSection || 'overview') === id ? 'location' : undefined}>{label}</a>)}
+              {sections.map(([id, label]) => <a key={id} href={path + '/' + id} aria-current={current === id ? 'location' : undefined}>{label}</a>)}
             </nav>
             {other && <a className="eng-other" href={enterprisePath(other.slug)}>Next case study: {other.title} →</a>}
           </aside>

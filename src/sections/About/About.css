@@ -33,3 +33,6 @@
 .performance-result span { flex: 1; min-width: 130px; color: #e2e8f0; font-size: .88rem; }
 .performance-panel .performance-disclaimer { font-size: .73rem; color: #a6b5c9; }
 @media (max-width: 850px) { .about-grid { grid-template-columns: 1fr; } }
+
+.about-case-link { display: inline-block; margin-top: 18px; color: #7dd3fc; font-size: .86rem; font-weight: 650; }
+.about-case-link:hover { text-decoration: underline; }
