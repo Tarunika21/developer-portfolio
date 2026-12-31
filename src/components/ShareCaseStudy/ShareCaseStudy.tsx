@@ -7,7 +7,13 @@ export default function ShareCaseStudy({ path }: { path: string }) {
 
   const copyLink = async () => {
     const url = new URL(window.location.href)
-    url.hash = path.slice(1)
+    if (import.meta.env.DEV) {
+      url.hash = path.slice(1)
+    } else {
+      url.pathname = path.slice(1)
+      url.search = ''
+      url.hash = ''
+    }
     setShareUrl(url.href)
     try {
       if (!navigator.clipboard) throw new Error('Clipboard unavailable')

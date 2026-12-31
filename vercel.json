@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/projects/impactgraph",
+      "destination": "/share/impactgraph.html"
+    },
+    {
+      "source": "/projects/ai-career-hub",
+      "destination": "/share/ai-career-hub.html"
+    },
+    {
+      "source": "/projects/advanced-events-search",
+      "destination": "/share/advanced-events-search.html"
+    },
+    {
+      "source": "/projects/private-markets",
+      "destination": "/share/private-markets.html"
+    }
+  ]
+}
