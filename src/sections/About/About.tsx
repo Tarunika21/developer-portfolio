@@ -2,8 +2,8 @@ import './About.css'
 
 const engineeringAreas = [
   { title: 'Frontend architecture', description: 'Build reusable Angular and Preact micro-frontends, manage asynchronous data with NgRx and RxJS, and integrate REST and GraphQL APIs.' },
-  { title: 'Backend & data engineering', description: 'Implement ASP.NET Core APIs, database queries, data access layers and performance improvements using PostgreSQL and Entity Framework Core.' },
-  { title: 'Cloud & application quality', description: 'Test and validate features before QA handoff. Independently deployed AI Career Hub using S3, CloudFront, Elastic Beanstalk and RDS.' },
+  { title: 'Backend & data engineering', description: 'Build ASP.NET Core APIs and optimize data access in enterprise applications. Independently extended my backend experience with Go, Java/Spring Boot and PostgreSQL in ImpactGraph.' },
+  { title: 'Cloud & application quality', description: 'Test and validate features before QA handoff. Independently deployed AI Career Hub using managed AWS services and ImpactGraph using Docker Compose, GHCR images and a private EC2 environment.' },
 ]
 
 function About() {

@@ -8,10 +8,11 @@ import Skills from './sections/Skills/Skills'
 import Projects from './sections/Projects/Projects'
 import Certifications from './sections/Certifications/Certifications'
 import Contact from './sections/Contact/Contact'
-import { casePath, enterpriseRoutes, enterprisePath } from './data/projectRoutes'
+import { casePath, impactGraphPath, enterpriseRoutes, enterprisePath } from './data/projectRoutes'
 
 // Case study content and its CSS are fetched only when a visitor opens a case.
 const AICareerHub = lazy(() => import('./pages/AICareerHub/AICareerHub'))
+const ImpactGraph = lazy(() => import('./pages/ImpactGraph/ImpactGraph'))
 const EnterpriseCaseStudy = lazy(() => import('./pages/EnterpriseCaseStudy/EnterpriseCaseStudy'))
 
 const getHash = () => window.location.hash
@@ -87,16 +88,19 @@ function RouteViewport({ section, targetId, title, isCase, children }: {
 function App() {
   const hash = useSyncExternalStore(subscribeToHash, getHash)
   const isCareerHub = hash === casePath || hash.startsWith(casePath + '/')
+  const isImpactGraph = hash === impactGraphPath || hash.startsWith(impactGraphPath + '/')
   const enterpriseCase = enterpriseRoutes.find(project => {
     const path = enterprisePath(project.slug)
     return hash === path || hash.startsWith(path + '/')
   })
-  const basePath = isCareerHub ? casePath : enterpriseCase ? enterprisePath(enterpriseCase.slug) : ''
+  const basePath = isCareerHub ? casePath : isImpactGraph ? impactGraphPath : enterpriseCase ? enterprisePath(enterpriseCase.slug) : ''
   const section = basePath ? hash.slice(basePath.length + 1) : hash.slice(1)
-  const targetId = isCareerHub ? 'ach-' + section : enterpriseCase ? 'eng-' + section : section
+  const targetId = isCareerHub ? 'ach-' + section : isImpactGraph ? 'ig-' + section : enterpriseCase ? 'eng-' + section : section
   const title = isCareerHub
     ? 'AI Career Hub | Engineering Case Study | Tarunika V'
-    : enterpriseCase
+    : isImpactGraph
+      ? 'ImpactGraph | Engineering Case Study | Tarunika V'
+      : enterpriseCase
       ? enterpriseCase.title + ' | Engineering Case Study | Tarunika V'
       : 'Tarunika V | Full-Stack Software Engineer'
 
@@ -106,6 +110,7 @@ function App() {
       <Suspense fallback={<main id="main-content" tabIndex={-1} className="portfolio-loading"><p role="status">Loading engineering case study…</p><a href="#projects">← All projects</a></main>}>
         <RouteViewport section={section} targetId={targetId} title={title} isCase={Boolean(basePath)}>
           {isCareerHub ? <AICareerHub activeSection={section} />
+            : isImpactGraph ? <ImpactGraph activeSection={section} />
             : enterpriseCase ? <EnterpriseCaseStudy key={enterpriseCase.slug} slug={enterpriseCase.slug} activeSection={section} />
               : <>
                 <Navbar />

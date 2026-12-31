@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "./Projects.css";
+import ImpactGraphCard from "./ImpactGraphCard";
 import { enterprisePath, casePath } from "../../data/projectRoutes";
 
 const professionalProjects = [
@@ -178,58 +179,7 @@ function Projects() {
             </div>
           </article>
 
-          <article className="professional-project-card impactgraph-card">
-            <div className="professional-project-top">
-              <span>Open Source Project</span>
-              <span>Go + Java</span>
-            </div>
-
-            <h3>ImpactGraph</h3>
-
-            <p className="professional-description">
-              A developer-focused project exploring API dependency analysis and
-              change-impact tracking across services. Built to strengthen
-              backend engineering, system design and cross-language development
-              skills.
-            </p>
-
-            <ul>
-              <li>
-                Developing a Go-based API service with structured backend
-                architecture
-              </li>
-              <li>
-                Implementing PostgreSQL-backed persistence and repository
-                patterns
-              </li>
-              <li>
-                Exploring API reference resolution and dependency analysis
-              </li>
-              <li>
-                Planned integration with a Spring Boot analyzer, Docker and
-                cloud deployment
-              </li>
-            </ul>
-
-            <div className="project-tech">
-              <span>Go</span>
-              <span>PostgreSQL</span>
-              <span>REST APIs</span>
-              <span>Spring Boot (Planned)</span>
-              <span>Docker (Planned)</span>
-            </div>
-
-            <div className="project-actions">
-              <a
-                href="https://github.com/Tarunika21/ImpactGraph"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-button"
-              >
-                GitHub ↗
-              </a>
-            </div>
-          </article>
+          <ImpactGraphCard />
         </div>
 
         <div className="project-category personal-project-category">
