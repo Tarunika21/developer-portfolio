@@ -32,6 +32,9 @@ export const screenshotItems = [
   { file: '08-consumer-impact.png', title: 'Consumer impact', description: 'The frontend-app dependency matches GET /users/{id} and the removed name field.' },
   { file: '09-report-history.png', title: 'Report history', description: 'Saved analysis snapshots with service/version metadata.' },
   { file: '10-report-details.png', title: 'Report details', description: 'Expanded report with stored risk, detected change and affected consumer.' },
+  { file: '01-aws-ec2.png', title: 'AWS EC2', description: 'AWS EC2 instance used for the private ImpactGraph demonstration.' },
+  { file: '02-docker-containers.png', title: 'Docker containers', description: 'Docker Compose runtime status for the application services and database.' },
+  { file: '03-server-verification.png', title: 'Server verification', description: 'Deployment verification from the EC2 server after starting the application stack.' },
 ] as const
 
 export const endpointGroups = [

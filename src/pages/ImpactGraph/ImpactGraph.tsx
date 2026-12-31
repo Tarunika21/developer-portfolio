@@ -93,8 +93,8 @@ function ProductWalkthrough() {
         ].map(([title, description]) => <article className="eng-card" key={title}><h3>{title}</h3><p>{description}</p></article>)}
       </div>
       <div className="eng-panel">
-        <div className="eng-panel-header"><h3>Application screenshots</h3><span>{index + 1} of {screenshotItems.length}</span></div>
-        <div className="eng-toggle ig-gallery-tabs" aria-label="Select an application screenshot">
+        <div className="eng-panel-header"><h3>Application &amp; deployment screenshots</h3><span>{index + 1} of {screenshotItems.length}</span></div>
+        <div className="eng-toggle ig-gallery-tabs" aria-label="Select an ImpactGraph screenshot">
           {screenshotItems.map((shot, i) => <button type="button" key={shot.file} aria-pressed={index === i} onClick={() => setIndex(i)}>{shot.title}</button>)}
         </div>
         <figure className="ig-gallery">
@@ -105,7 +105,7 @@ function ProductWalkthrough() {
           <button type="button" className="eng-secondary" disabled={index === 0} onClick={() => setIndex(i => Math.max(0, i - 1))}>← Previous</button>
           <button type="button" className="eng-secondary" disabled={index === screenshotItems.length - 1} onClick={() => setIndex(i => Math.min(screenshotItems.length - 1, i + 1))}>Next →</button>
         </div>
-        <p className="eng-caption">Screenshots correspond to the recorded EC2 demonstration when supplied, not a currently running public application.</p>
+        <p className="eng-caption">Application and infrastructure screenshots from the recorded private EC2 demonstration. The application is not currently hosted as a public live service.</p>
       </div>
     </>
   )
